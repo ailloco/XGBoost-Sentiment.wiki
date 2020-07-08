@@ -43,8 +43,8 @@ For example, the file [test/pos/200_8.txt] corresponds to a positive review with
 ![](https://github.com/ailloco/XGBoost-Sentiment/blob/master/Screen%20Shot%202020-07-08%20at%2021.52.33.png)
 and fine tuned it until I decreased the validation and train error.
 
-7. Created the model;
-8. These are the results obtained:
+7. Created the Inference model;
+8. And these are the results obtained:
 
 
 ![](https://github.com/ailloco/XGBoost-Sentiment/blob/master/Screen%20Shot%202020-07-08%20at%2021.50.50.png)
