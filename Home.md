@@ -29,8 +29,9 @@ For example, the file [test/pos/200_8.txt] corresponds to a positive review with
 1. Downloaded the data to local computer;
 2. Read the SageMaker specifications for the built-in algorithm;
 3. Instance type used is: ml.m4.xlarge with 1 GB as it does not need GPU access;
-4. The algorithm needs as input the following files: train.csv, test.csv and validation.csv. This means that the data needs pre-processing. The data is read from the 50,000 initial files into the following sets: review_test, review_train, label_test, label_train. "Review_test" contains string data type - positive and negative reviews coming from the test set. "Label_test" contains 0s and 1s. A positive review is labelled as 1 otherwise is 0. The review_test and review_train sets followed a NLP processing (remove "stopwords" and are spilt into a bag of words).
-5. Tried the following hyperparameters:
+4. **Feature Extraction:** According to SageMaker documentation, the algorithm needs as input the following files: train.csv, test.csv and validation.csv. This means that the data needs pre-processing. The data is read from the 50,000 initial files into the following sets: review_test, review_train, label_test, label_train. "Review_test" contains string data type - positive and negative reviews coming from the test set. "Label_test" contains 0s and 1s. A positive review is labelled as 1 otherwise is 0. The review_test and review_train sets followed a NLP processing: stopwords are removed and the text is split into words (Bag of words) which are used to create a vocabulary.The train set is divided into validation (10,000 entries) and train set (15,000 entries);
+5. The three files train.csv, test. csv and validation.csv are uploaded to AWS and stored inside three S3 buckets;
+6. In SageMaker, created a Training job, provided the buckets as inputs, created IAM role, selected the instance type and tried the following hyper-parameters:
 
         "max_depth":"5",
         "eta":"0.2",
@@ -41,6 +42,7 @@ For example, the file [test/pos/200_8.txt] corresponds to a positive review with
         "num_round":"500"
 
 and fine tuned it until I decreased the validation and train error.
-
+7. Created the model;
+8. These are the results obtained:  
 
 ![](https://github.com/ailloco/XGBoost-Sentiment/blob/master/Screen%20Shot%202020-07-08%20at%2021.50.50.png)
