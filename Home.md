@@ -30,7 +30,7 @@ For example, the file [test/pos/200_8.txt] corresponds to a positive review with
 2. Read the SageMaker specifications for the built-in algorithm. It needs as input the following files: train.csv, test.csv and validation.csv;
 3. Instance type used is: ml.m4.xlarge with 1 GB as it does not need GPU access;
 4. Pre-process the data: 
-5. Tried the following hyperparameters = {
+5. Tried the following hyperparameters:
 
         "max_depth":"5",
         "eta":"0.2",
@@ -38,7 +38,7 @@ For example, the file [test/pos/200_8.txt] corresponds to a positive review with
         "min_child_weight":"6",
         "subsample":"0.7",
         "objective":"binary:logistic",
-        "num_round":"500"}
+        "num_round":"500"
 
 and fine tuned it until I decreased the validation and train error.
 
