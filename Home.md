@@ -42,7 +42,10 @@ For example, the file [test/pos/200_8.txt] corresponds to a positive review with
         "num_round":"500"
 
 and fine tuned it until I decreased the validation and train error.
-7. Created the model;
-8. These are the results obtained:  
 
+7. Created the model;
+8. These are the results obtained:
+
+
+![](https://github.com/ailloco/XGBoost-Sentiment/blob/master/Screen%20Shot%202020-07-08%20at%2021.50.50.png)
 ![](https://github.com/ailloco/XGBoost-Sentiment/blob/master/Screen%20Shot%202020-07-08%20at%2021.50.50.png)
