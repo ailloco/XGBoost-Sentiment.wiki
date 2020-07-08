@@ -17,18 +17,21 @@ The dataset is split evenly into 25k train and 25k test sets. The overall distri
 
 In the entire collection, no more than 30 reviews are allowed for any given movie because reviews for the same movie tend to have correlated ratings. 
 
-FOLDER STRUCTURE
+**FOLDER STRUCTURE**
+
 There are two top-level directories [train/, test/] corresponding to the training and test sets. Each contains [pos/, neg/] directories for
 the reviews with binary labels positive and negative. Within these directories, reviews are stored in text files named following the convention [[id]_[rating].txt] where [id] is a unique id and [rating] is the star rating for that review on a 1-10 scale. 
 
-For example, the file [test/pos/200_8.txt] is the text for a positive-labeled test set example with unique id 200 and star rating 8/10 from IMDb.
+For example, the file [test/pos/200_8.txt] corresponds to a positive review with score of eight and with unique id 200 that is part of the test set.
 
-PROCESS
-1. Download the data to local computer;
-2. Read the SageMaker specifications for the built-in algorithm. It needs as input the following files: train.csv, test.csv and validation.csv. 
-3. It does not need GPU so the instance type used is: ml.m4.xlarge with 1 GB.
+**PROCESS**
+
+1. Downloaded the data to local computer;
+2. Read the SageMaker specifications for the built-in algorithm. It needs as input the following files: train.csv, test.csv and validation.csv;
+3. Instance type used is: ml.m4.xlarge with 1 GB as it does not need GPU access;
 4. Pre-process the data: 
 5. Tried the following hyperparameters = {
+
         "max_depth":"5",
         "eta":"0.2",
         "gamma":"4",
@@ -36,6 +39,7 @@ PROCESS
         "subsample":"0.7",
         "objective":"binary:logistic",
         "num_round":"500"}
+
 and fine tuned it until I decreased the validation and train error.
 
 
