@@ -1,7 +1,7 @@
 **Welcome to the XGBoost-Sentiment wiki!**
 
 This is a summary of the Capstone project done during the AICamp "Full stack in DL with AWS".
-The goal of the project is to demonstrate proficiency in using AWS SageMaker. In what follows I am going to build a XGBoost model that tries to analyse the sentiment (positive or negative) coming from a movie review extracted from the IMDB movie dataset.
+The goal of the project is to demonstrate proficiency in using AWS SageMaker. In what follows I am going to build a XGBoost model that tries to analyse the sentiment (positive or negative) coming from a movie review extracted from the IMDB movie dataset. The XGBoost algorithm is a supervised learning model.
 
 The dataset can be downloaded from [here](http://ai.stanford.edu/~amaas/data/sentiment/).
 
@@ -13,15 +13,30 @@ _My boyfriend and I went to watch The Guardian.At first I didn't want to watch i
 
 A review is considered as negative if its score is <= 4 (out of 10) whereas a positive review has a score >= 7 out of 10. 
 
-The dataset is split evenly into 25k train and 25k test sets. The overall distribution of labels is balanced (25k
-pos and 25k neg). 
+The dataset is split evenly into 25k train and 25k test sets. The overall distribution of labels is balanced (there are 25,000 positive review and 25,000 negative reviews.
 
-In the entire collection, no more than 30 reviews are allowed for any
-given movie because reviews for the same movie tend to have correlated
-ratings. Further, the train and test sets contain a disjoint set of
-movies, so no significant performance is obtained by memorizing
-movie-unique terms and their associated with observed labels. 
+In the entire collection, no more than 30 reviews are allowed for any given movie because reviews for the same movie tend to have correlated ratings. 
 
+FOLDER STRUCTURE
+There are two top-level directories [train/, test/] corresponding to the training and test sets. Each contains [pos/, neg/] directories for
+the reviews with binary labels positive and negative. Within these directories, reviews are stored in text files named following the convention [[id]_[rating].txt] where [id] is a unique id and [rating] is the star rating for that review on a 1-10 scale. 
+
+For example, the file [test/pos/200_8.txt] is the text for a positive-labeled test set example with unique id 200 and star rating 8/10 from IMDb.
+
+PROCESS
+Download the data to local computer;
+Read the SageMaker specifications for the built-in algorithm. It needs as input the following files: train.csv, test.csv and validation.csv. 
+It does not need GPU so the instance type used is: ml.m4.xlarge with 1 GB.
+Pre-process theda
+I tried the following hyperparameters = {
+        "max_depth":"5",
+        "eta":"0.2",
+        "gamma":"4",
+        "min_child_weight":"6",
+        "subsample":"0.7",
+        "objective":"binary:logistic",
+        "num_round":"500"}
+and fine tuned it until I decreased the validation and train error.
 
 
 ![](https://github.com/ailloco/XGBoost-Sentiment/blob/master/Screen%20Shot%202020-07-08%20at%2021.50.50.png)
