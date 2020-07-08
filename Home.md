@@ -27,9 +27,9 @@ For example, the file [test/pos/200_8.txt] corresponds to a positive review with
 **PROCESS**
 
 1. Downloaded the data to local computer;
-2. Read the SageMaker specifications for the built-in algorithm. It needs as input the following files: train.csv, test.csv and validation.csv;
+2. Read the SageMaker specifications for the built-in algorithm;
 3. Instance type used is: ml.m4.xlarge with 1 GB as it does not need GPU access;
-4. Pre-process the data: 
+4. The algorithm needs as input the following files: train.csv, test.csv and validation.csv. This means that the data needs pre-processing. The data is read from the 50,000 initial files into the following sets: review_test, review_train, label_test, label_train. "Review_test" contains string data type - positive and negative reviews coming from the test set. "Label_test" contains 0s and 1s. A positive review is labelled as 1 otherwise is 0. The review_test and review_train sets followed a NLP processing (remove "stopwords" and are spilt into a bag of words).
 5. Tried the following hyperparameters:
 
         "max_depth":"5",
