@@ -24,11 +24,11 @@ the reviews with binary labels positive and negative. Within these directories, 
 For example, the file [test/pos/200_8.txt] is the text for a positive-labeled test set example with unique id 200 and star rating 8/10 from IMDb.
 
 PROCESS
-Download the data to local computer;
-Read the SageMaker specifications for the built-in algorithm. It needs as input the following files: train.csv, test.csv and validation.csv. 
-It does not need GPU so the instance type used is: ml.m4.xlarge with 1 GB.
-Pre-process theda
-I tried the following hyperparameters = {
+1. Download the data to local computer;
+2. Read the SageMaker specifications for the built-in algorithm. It needs as input the following files: train.csv, test.csv and validation.csv. 
+3. It does not need GPU so the instance type used is: ml.m4.xlarge with 1 GB.
+4. Pre-process the data: 
+5. Tried the following hyperparameters = {
         "max_depth":"5",
         "eta":"0.2",
         "gamma":"4",
